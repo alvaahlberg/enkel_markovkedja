@@ -27,7 +27,7 @@ for ii=1:100
 end
 
 if c == 100
-    disp("\nA är förmodligen inte reguljär \n")
+    fprintf("\nA är förmodligen inte reguljär \n")
 else
     text = "\nA är reguljär och m = %i \n";
     fprintf(text, c)
@@ -43,9 +43,16 @@ A_k = A^k;
 for ii=1:length(x)
     koord_0(:,ii) = [x(ii),y(ii)];
 end
-z = length(koord_0);
-fprintf("\n Det finns %i sådana rum, de är: \n", z)
-disp(koord_0)
+
+z = isempty(x);
+
+if z == 1
+    fprintf("\nDet finns inga sådana rum\n")
+else
+    z = length(koord_0);
+    fprintf("\nDet finns %i sådana rum, de är: \n", z)
+    disp(koord_0)
+end
 
 %Start på en plats vid t = 0, sannolikhet att komma tbx vid t=10?
 t = input("\nEfter hur många tidsintervall vill du se \nsannolikheten att komma" + ...
@@ -75,7 +82,7 @@ end
 
 %Hitta steady state sann-vektorn
 if c == 100
-    disp("A är inte reguljär, perren-frobenius sats gäller ej")
+    fprintf("\nA är inte reguljär, perren-frobenius sats gäller ej\n")
 else
 
     [V, W] = eig(A);
@@ -89,5 +96,5 @@ else
     disp(p_inf)
     
     [max_varde, max_index] = max(p_inf);
-    fprintf("\nRummet störst sannolikhet att hamna i är: \n%i", max_index)
+    fprintf("\nRummet störst sannolikhet att hamna i är: \n%i\n", max_index)
 end
